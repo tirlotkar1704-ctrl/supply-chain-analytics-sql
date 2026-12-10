@@ -51,7 +51,6 @@ The data flows through three layers, each with a specific purpose:
 
 **Gold** is the final layer. It contains a star schema with four dimension tables and three fact tables. This is what the analysis scripts query against.
 
-The three `gold.report_*` views are **not** built by the ETL — they are created by analysis scripts 12, 13, and 14, which each define a view and then query it.
 
 ## Project Structure
 
@@ -80,9 +79,6 @@ supply-chain-analytics-sql/
 |       |-- 09_cumulative_analysis.sql
 |       |-- 10_performance_analysis.sql
 |       |-- 11_data_segmentation.sql
-|       |-- 12_customer_report.sql
-|       |-- 13_product_report.sql
-|       |-- 14_shipping_delivery_report.sql
 ```
 
 ## Database Schema (Gold Layer)
@@ -131,9 +127,6 @@ These are created by analysis scripts 12-14, not by the ETL.
 | 09 - Cumulative | Running totals for revenue, profit, orders, late deliveries, and traffic, with 3-month moving averages on revenue, profit, and traffic |
 | 10 - Performance | Year-over-year and month-over-month comparisons, above/below average benchmarking by category and market, shipping mode ratings |
 | 11 - Segmentation | Classifies customers (VIP/Regular/New/Inactive), products (High/Mid/Low), orders (Small/Medium/Large/Bulk), countries by revenue tier, shipping modes by risk, and line items by discount band |
-| 12 - Customer Report | Creates a view with spending, order history, delivery experience, and smart segmentation per customer |
-| 13 - Product Report | Creates a view with sales metrics, profit margin, delivery impact, and web traffic per product |
-| 14 - Shipping Report | Creates a view with delay severity, mode performance, and regional delivery patterns |
 
 ## SQL Techniques Used
 
