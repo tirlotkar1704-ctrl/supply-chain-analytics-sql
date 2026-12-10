@@ -102,15 +102,7 @@ Everything lives in a single database, `DataCoSupplyChainDW`, across the `bronze
 | `gold.fact_shipping` | One row per order line item (every line, not just delivered ones) | Actual vs scheduled days, delay, delivery status, shipping mode |
 | `gold.fact_access_logs` | One row per page view | Product viewed, category, hour, visitor IP |
 
-### Report Views
 
-These are created by analysis scripts 12-14, not by the ETL.
-
-| View | Created by | Grain | Purpose |
-|------|-----------|-------|---------|
-| `gold.report_customers` | `12_customer_report.sql` | One row per customer | Spending, order frequency, payment preference, delivery experience, lifecycle metrics, customer tier (VIP / High Delivery Issues / Churned / At Risk / New Customer / Regular) |
-| `gold.report_products` | `13_product_report.sql` | One row per product | Revenue, profit margin, delivery impact, web traffic, product tier (High / Mid / Low Performer / Delivery Issue Product / Loss Maker) |
-| `gold.report_shipping` | `14_shipping_delivery_report.sql` | One row per order line item | Shipment detail enriched with customer, product, market and revenue, plus a `delay_severity` bucket. The on-time rate, shipping-mode comparison, and market/category breakdowns are standalone queries in the same script, not columns on the view. |
 
 ## What the Analysis Scripts Cover
 
